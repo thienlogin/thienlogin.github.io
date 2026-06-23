@@ -1,86 +1,573 @@
 <!DOCTYPE html>
-<html>
+<html lang="vi">
 
 <head>
-    <title>Học tiếng Trung</title>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-    <!-- Thêm Font Awesome -->
+    <title>DHN GROUP | Đào Tạo Ngoại Ngữ & Xuất Khẩu Lao Động</title>
+    <meta name="description"
+        content="Trung tâm hàng đầu về đào tạo ngoại ngữ Nhật, Hàn và xuất khẩu lao động chất lượng cao tại Bắc Giang. 10+ năm kinh nghiệm, 5000+ học viên xuất cảnh thành công.">
+    <meta name="theme-color" content="#f5f4f2">
+    <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Dùng Firebase SDK phiên bản 8.10.1 -->
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 </head>
 
 <body>
-    <div class="container">
-        <h5>Học tiếng Trung 📒</h5>
 
-        <select id="lessonSelect">
-            <option value="">Chọn bài học</option>
-        </select>
-        <textarea id="inputWords" placeholder="Danh sách từ sẽ hiển thị ở đây"></textarea>
-        <div class="progress-bar">
-            <div class="progress"></div>
+    <div class="noise-overlay" aria-hidden="true"></div>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">D</span>
+                <span>DHN GROUP</span>
+            </a>
+            <nav class="nav-pills" id="nav-pills">
+                <a href="#home" class="nav-pill"><span>Trang chủ</span></a>
+                <a href="#about" class="nav-pill"><span>Giới thiệu</span></a>
+                <a href="#services" class="nav-pill"><span>Dịch vụ</span></a>
+                <a href="#destinations" class="nav-pill"><span>Thị trường</span></a>
+                <a href="#contact" class="nav-pill nav-pill-cta"><span>Tư vấn ngay</span></a>
+            </nav>
+            <button class="mobile-menu-btn" id="mobile-btn" aria-label="Mở menu">
+                <i class="fas fa-bars"></i>
+            </button>
         </div>
-        <p id="currentWord"></p>
-        <br>
-        <div class="controls">
-            <div class="slider-group">
-                <label for="speechRate">Tốc độ đọc <b>( <span id="speechRateValue">1</span> giây )</b></label>
-                <div class="slider-wrapper">
-                    <input type="range" id="speechRate" min="0.5" max="2" step="0.1" value="1">
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section id="home" class="hero">
+        <div class="hero-glow"></div>
+        <div class="hero-inner">
+            <div class="hero-content reveal active">
+                <a href="#services" class="announcement">
+                    <span class="announcement-dot"></span>
+                    <span>Tuyển sinh khóa mới 2026</span>
+                    <i class="fas fa-arrow-right" style="font-size: 0.7rem;"></i>
+                </a>
+                <h1>Cánh Cửa<br>Mở Ra Thế Giới</h1>
+                <p class="hero-subtitle">Đào tạo ngoại ngữ & Xuất khẩu lao động chuyên nghiệp</p>
+                <p class="hero-tagline">Tương lai rộng mở, sự nghiệp vững bền.</p>
+                <p class="hero-desc">Chương trình đào tạo tiếng Nhật, tiếng Hàn chuyên sâu cùng cơ hội xuất khẩu lao
+                    động tại các thị trường hàng đầu Châu Á.</p>
+                <div class="hero-btns">
+                    <a href="#services" class="btn btn-primary">
+                        <span>Khám phá chương trình</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#contact" class="btn btn-outline">
+                        <span>Liên hệ tư vấn</span>
+                        <i class="fas fa-arrow-right" style="font-size: 0.75rem; color: var(--text-muted);"></i>
+                    </a>
                 </div>
             </div>
-            <div class="slider-group">
-                <label for="delay">Khoảng cách <b>( <span id="delayValue">1</span> giây ) </b></label>
-                <div class="slider-wrapper">
-                    <input type="range" id="delay" min="0.5" max="5" step="0.5" value="1">
+
+            <div class="hero-diagonal-carousel">
+                <div class="diagonal-track">
+                    <div class="diagonal-card"><img src="assets/images/carousel-tokyo.png"
+                            alt="Tokyo Nhật Bản"><span>Tokyo — Nhật Bản</span></div>
+                    <div class="diagonal-card"><img src="assets/images/IMG_0758.JPG" alt="Lớp Học Ngoại Ngữ"><span>Lớp
+                            Học Ngoại Ngữ</span></div>
+                    <div class="diagonal-card"><img src="assets/images/IMG_0752.JPG" alt="Team Building DHN"><span>Team
+                            Building DHN</span></div>
+                    <div class="diagonal-card"><img src="assets/images/IMG_0757.JPG" alt="Hàn Quốc"><span>Đặt Chân Tới
+                            Hàn Quốc</span></div>
+                    <div class="diagonal-card"><img src="assets/images/IMG_0750.JPG" alt="Xuất Cảnh"><span>Xuất Cảnh
+                            Thành Công</span></div>
+                    <div class="diagonal-card"><img src="assets/images/IMG_0753.JPG" alt="Lễ tổng kết"><span>Lễ Tổng
+                            Kết</span></div>
+                    <!-- Duplicate for seamless loop -->
+                    <div class="diagonal-card"><img src="assets/images/carousel-tokyo.png"
+                            alt="Tokyo Nhật Bản"><span>Tokyo — Nhật Bản</span></div>
+                    <div class="diagonal-card"><img src="assets/images/IMG_0758.JPG" alt="Lớp Học Ngoại Ngữ"><span>Lớp
+                            Học Ngoại Ngữ</span></div>
+                    <div class="diagonal-card"><img src="assets/images/IMG_0752.JPG" alt="Team Building DHN"><span>Team
+                            Building DHN</span></div>
+                    <div class="diagonal-card"><img src="assets/images/IMG_0757.JPG" alt="Hàn Quốc"><span>Đặt Chân Tới
+                            Hàn Quốc</span></div>
+                    <div class="diagonal-card"><img src="assets/images/IMG_0750.JPG" alt="Xuất Cảnh"><span>Xuất Cảnh
+                            Thành Công</span></div>
+                    <div class="diagonal-card"><img src="assets/images/IMG_0753.JPG" alt="Lễ tổng kết"><span>Lễ Tổng
+                            Kết</span></div>
                 </div>
             </div>
-            <div class="checkbox-group">
-                <label>
-                    <input type="checkbox" id="playVietnamese" checked> Nghe tiếng Việt
-                </label>
-                <label>
-                    <input type="checkbox" id="playTwiceChinese"> Nghe 2 lần tiếng Trung
-                </label>
-            </div>
-            
-            <div class="control-buttons">
-                <button class="control-btn" id="replayBtn" title="Đọc lại từ đầu">
-                    <i class="fas fa-redo"></i>
-                </button>
-                <button class="control-btn play-pause" id="playPauseBtn" title="Phát/Tạm dừng">
-                    <i class="fas fa-play"></i>
-                </button>
-                <button class="control-btn" id="nextBtn" title="Bỏ qua từ hiện tại">
-                    <i class="fas fa-forward"></i>
-                </button>
-            </div>
-            <br>
-            <div class="select-group">
-                <label for="voiceSelect">Chọn giọng đọc tiếng Trung:</label>
-                <select id="voiceSelect">
-                    <option value="">Tự động</option>
-                    <!-- Mặc định, tự động chọn giọng -->
-                </select>
-            </div>
-            <div class="select-group">
-                <label for="vietnameseVoiceSelect">Chọn giọng đọc tiếng Việt:</label>
-                <select id="vietnameseVoiceSelect">
-                    <option value="">Tự động</option>
-                </select>
+
+            <!-- Horizontal Carousel (visible on tablet/mobile only) -->
+            <div class="hero-horizontal-carousel">
+                <div class="horizontal-track">
+                    <div class="horizontal-card"><img src="assets/images/carousel-tokyo.png"
+                            alt="Tokyo Nhật Bản"><span>Tokyo — Nhật Bản</span></div>
+                    <div class="horizontal-card"><img src="assets/images/IMG_0758.JPG" alt="Lớp Học Ngoại Ngữ"><span>Lớp
+                            Học Ngoại Ngữ</span></div>
+                    <div class="horizontal-card"><img src="assets/images/IMG_0752.JPG"
+                            alt="Team Building DHN"><span>Team Building DHN</span></div>
+                    <div class="horizontal-card"><img src="assets/images/IMG_0757.JPG" alt="Hàn Quốc"><span>Đặt Chân Tới
+                            Hàn Quốc</span></div>
+                    <div class="horizontal-card"><img src="assets/images/IMG_0750.JPG" alt="Xuất Cảnh"><span>Xuất Cảnh
+                            Thành Công</span></div>
+                    <div class="horizontal-card"><img src="assets/images/IMG_0753.JPG" alt="Lễ tổng kết"><span>Lễ Tổng
+                            Kết</span></div>
+                    <!-- Duplicate for seamless loop -->
+                    <div class="horizontal-card"><img src="assets/images/carousel-tokyo.png"
+                            alt="Tokyo Nhật Bản"><span>Tokyo — Nhật Bản</span></div>
+                    <div class="horizontal-card"><img src="assets/images/IMG_0758.JPG" alt="Lớp Học Ngoại Ngữ"><span>Lớp
+                            Học Ngoại Ngữ</span></div>
+                    <div class="horizontal-card"><img src="assets/images/IMG_0752.JPG"
+                            alt="Team Building DHN"><span>Team Building DHN</span></div>
+                    <div class="horizontal-card"><img src="assets/images/IMG_0757.JPG" alt="Hàn Quốc"><span>Đặt Chân Tới
+                            Hàn Quốc</span></div>
+                    <div class="horizontal-card"><img src="assets/images/IMG_0750.JPG" alt="Xuất Cảnh"><span>Xuất Cảnh
+                            Thành Công</span></div>
+                    <div class="horizontal-card"><img src="assets/images/IMG_0753.JPG" alt="Lễ tổng kết"><span>Lễ Tổng
+                            Kết</span></div>
+                </div>
             </div>
         </div>
-        <br>
-        <a href="manage.html">
-            <h5>Quản lý bài học</h5>
-        </a>
-    </div>
+    </section>
+    <section class="stats-bar">
+        <div class="container stats-grid">
+            <div class="stat-item reveal">
+                <div class="stat-number" data-target="30">0</div>
+                <div class="stat-label">Nhân sự chuyên môn</div>
+            </div>
+            <div class="stat-item reveal reveal-delay-1">
+                <div class="stat-number" data-target="5000">0</div>
+                <div class="stat-label">Học viên xuất cảnh</div>
+            </div>
+            <div class="stat-item reveal reveal-delay-2">
+                <div class="stat-number" data-target="98">0</div>
+                <div class="stat-label">% Tỷ lệ đậu Visa</div>
+            </div>
+            <div class="stat-item reveal reveal-delay-3">
+                <div class="stat-number" data-target="30">0</div>
+                <div class="stat-label">Đối tác doanh nghiệp</div>
+            </div>
+        </div>
+    </section>
 
-    <script src="script.js"></script>
+    <!-- ===== LỜI NGỎ ===== -->
+    <section id="loi-ngo" class="loi-ngo">
+        <div class="container">
+            <div class="loi-ngo-grid">
+                <div class="loi-ngo-img reveal">
+                    <img src="assets/images/flow2.png" alt="Tổng giám đốc Nguyễn Thị Dung">
+                    <div class="loi-ngo-caption">
+                        <h4>Bà: Nguyễn Thị Dung</h4>
+                        <p>Tổng Giám đốc DHN Group</p>
+                    </div>
+                </div>
+                <div class="loi-ngo-text reveal">
+                    <span class="section-tag">Lời ngỏ</span>
+                    <h2>Trao Cơ Hội Đổi Tương Lai</h2>
+                    <br>
+                    <div class="quote-content">
+                        <p>Công ty TNHH Nhân Lực Quốc Tế DHN Group -
+                            Trung tâm Ngoại ngữ MTS Hoàng Long là đơn vị
+                            hoạt động kinh doanh trong nhiều lĩnh vực. Công ty
+                            chú trọng vào hai lĩnh vực chính là Đào tạo ngoại ngữ,
+                            Tư vấn du học và Xuất khẩu lao động. Đặc biệt là thị
+                            trường Hàn Quốc, Nhật Bản, Đài Loan. Với sứ mệnh
+                            trang bị cho học viên những kiến thức ngoại ngữ vững
+                            chắc và kỹ năng làm việc chuyên nghiệp, chúng tôi cam
+                            kết trở thành câu nôi tin cậy, giúp người lao động Việt
+                            Nam tìm được những cơ hội việc làm hấp dẫn tại các
+                            doanh nghiệp nước ngoài, góp phần vào sự phát triển
+                            của đất nước.</p>
+
+                        <p>Công ty TNHH Nhân Lực Quốc Tế DHN Group xin được chia sẻ tầm nhìn với các bạn học sinh, sinh
+                            viên, các bậc phụ huynh cùng các đối tác và mong muốn được thiết lập mối quan hệ đối tác tin
+                            tưởng với
+                            các cơ sở giáo dục, các doanh nghiệp tại Hàn Quốc, Nhật Bản, Đài Loan cũng như làm câu nôi
+                            giữa sinh
+                            viên với các trường các em muốn theo học, hỗ trợ các em tìm kiếm sau khi tốt nghiệp trong
+                            nước và
+                            quốc tế</p>
+                        <p>Công ty chúng tôi khẳng định trong bất kỳ hoàn cảnh nào cũng sẽ đồng hành tiếp bước để đưa
+                            đến
+                            những giá trị thiết thực nhất cho các bạn học học sinh, sinh viên, các quý khách hàng, các
+                            đơn vị đối tác.
+                            Đây là lời cam kết vững vàng và kiên định của chúng tôi.</p>
+                        <p><strong>Chúng tôi xin trân trọng cảm ơn!</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== VISION & MISSION ===== -->
+    <section id="about" class="vision-mission">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Về chúng tôi</span>
+                <h2>Tầm Nhìn & Sứ Mệnh</h2>
+                <p>Nền tảng vững chắc cho sự nghiệp và tương lai của bạn.</p>
+            </div>
+            <div class="vision-grid">
+                <div class="vision-card reveal">
+                    <img src="assets/images/vision_cover.png" alt="Tầm Nhìn" class="card-cover-img">
+                    <div class="card-body">
+                        <h3>Tầm Nhìn</h3>
+                        <p>Là công ty hàng đầu Việt Nam trong lĩnh vực Du Học và Xuất Khẩu Lao Động. Mở rộng cơ hội cho hàng triệu người Việt Nam được trải nghiệm nền giáo dục chất lượng cao và làm việc trong môi trường chuyên nghiệp.</p>
+                    </div>
+                </div>
+                <div class="vision-card reveal reveal-delay-1">
+                    <img src="assets/images/mission_cover.png" alt="Sứ Mệnh" class="card-cover-img">
+                    <div class="card-body">
+                        <h3>Sứ Mệnh</h3>
+                        <p>DHN GROUP nỗ lực xây dựng dịch vụ toàn diện, tiến đến mục tiêu cung cấp cho các thế hệ người Việt một nền tảng vững chắc về Giáo dục, Nhân sự... góp phần xây dựng một Việt Nam tươi sáng hơn.</p>
+                    </div>
+                </div>
+                <div class="vision-card reveal reveal-delay-2">
+                    <img src="assets/images/core_values_cover.png" alt="Giá Trị Cốt Lõi" class="card-cover-img">
+                    <div class="card-body">
+                        <h3>Giá Trị Cốt Lõi</h3>
+                        <p>Lãnh đạo công ty lấy tâm làm gốc, xây dựng giá trị bền vững. Với sự tận tâm, chuyên nghiệp và minh bạch, chúng tôi cam kết đồng hành cùng khách hàng trên mọi chặng đường.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="company-info-bar reveal">
+                <div class="info-item"><strong>Thành lập:</strong> 01/03/2024</div>
+                <div class="info-item"><strong>Nhân sự:</strong> Hơn 30 người</div>
+                <div class="info-item"><strong>Địa chỉ:</strong> Phường Tân An, TP. Bắc Giang</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SERVICES ===== -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Dịch vụ</span>
+                <h2>Giải Pháp Toàn Diện</h2>
+                <p>Từ bước đầu tiên học chữ cái cho đến khi đặt chân lên đất nước mới — chúng tôi luôn đồng hành.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <img src="assets/images/service_1.png" alt="Đào Tạo Tiếng Nhật" class="card-cover-img">
+                    <div class="card-body">
+                        <h3>Đào Tạo Tiếng Nhật</h3>
+                        <p>Khóa học từ N5 đến N2 với giáo trình chuẩn Minna no Nihongo & Marugoto. Lớp học nhỏ 15-20 học viên, cam kết đầu ra chứng chỉ JLPT. Học phí chỉ từ 2.5 triệu/khóa.</p>
+                        <a href="#contact" class="service-link">Đăng ký học thử miễn phí <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card reveal reveal-delay-1">
+                    <img src="assets/images/service_2.png" alt="Đào Tạo Tiếng Hàn" class="card-cover-img">
+                    <div class="card-body">
+                        <h3>Đào Tạo Tiếng Hàn</h3>
+                        <p>Luyện thi TOPIK I & II, EPS-TOPIK cho chương trình lao động Hàn Quốc. Giáo viên người Hàn trực tiếp giảng dạy. Tỷ lệ đỗ TOPIK trên 90%.</p>
+                        <a href="#contact" class="service-link">Đăng ký học thử miễn phí <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card reveal reveal-delay-2">
+                    <img src="assets/images/service_3.png" alt="Xuất Khẩu Lao Động Nhật" class="card-cover-img">
+                    <div class="card-body">
+                        <h3>Xuất Khẩu Lao Động Nhật</h3>
+                        <p>Chương trình Thực tập sinh kỹ năng (TTS) và Lao động đặc định (Tokutei Ginou). Đa dạng ngành nghề: Cơ khí, Điện tử, Chế biến thực phẩm, Xây dựng. Lương 30-45 triệu/tháng.</p>
+                        <a href="#contact" class="service-link">Xem đơn hàng mới nhất <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card reveal">
+                    <img src="assets/images/service_4.png" alt="Xuất Khẩu Lao Động Hàn" class="card-cover-img">
+                    <div class="card-body">
+                        <h3>Xuất Khẩu Lao Động Hàn</h3>
+                        <p>Chương trình Visa E7 (Kỹ sư), E9 (Lao động phổ thông) và Du học nghề. Đối tác trực tiếp với các nhà máy lớn tại Hàn Quốc. Lương 35-50 triệu/tháng.</p>
+                        <a href="#contact" class="service-link">Xem đơn hàng mới nhất <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card reveal reveal-delay-1">
+                    <img src="assets/images/service_5.png" alt="Tư Vấn Hồ Sơ & Visa" class="card-cover-img">
+                    <div class="card-body">
+                        <h3>Tư Vấn Hồ Sơ & Visa</h3>
+                        <p>Hỗ trợ trọn gói: Lập hồ sơ, xin visa, khám sức khỏe, đào tạo định hướng trước xuất cảnh. Tỷ lệ đỗ visa 98%. Chi phí minh bạch, không phát sinh.</p>
+                        <a href="#contact" class="service-link">Tư vấn miễn phí ngay <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card reveal reveal-delay-2">
+                    <img src="assets/images/service_6.png" alt="Du Học Nhật & Hàn" class="card-cover-img">
+                    <div class="card-body">
+                        <h3>Du Học Nhật & Hàn</h3>
+                        <p>Chương trình du học vừa học vừa làm tại Nhật Bản và Hàn Quốc. Học bổng lên đến 50%. Hỗ trợ tìm việc part-time, chỗ ở và thủ tục nhập học toàn bộ.</p>
+                        <a href="#contact" class="service-link">Tìm hiểu học bổng <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROCESS ===== -->
+    <section class="process">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Phương pháp</span>
+                <h2>Cách Thức Đào Tạo</h2>
+                <p>Hệ thống đào tạo bài bản, chất lượng cao, giúp học viên tự tin chinh phục ngoại ngữ.</p>
+            </div>
+            <div class="process-timeline">
+                <!-- Step 1 -->
+                <div class="process-card reveal">
+                    <div class="process-card-header">
+                        <div class="step-number">1</div>
+                        <div class="step-title-wrap">
+                            <h3>Mục Tiêu Rõ Ràng</h3>
+                            <span class="step-subtitle">Xác định hướng đi — Trang bị nền tảng</span>
+                        </div>
+                        <div class="step-icon"><img src="assets/images/process_1.png" alt="Mục Tiêu Rõ Ràng"></div>
+                    </div>
+                    <ul class="process-card-list">
+                        <li><i class="fas fa-check-circle"></i> Thiết lập cụ thể mục tiêu cho từng học viên</li>
+                        <li><i class="fas fa-check-circle"></i> Đào tạo kỷ luật tác phong, chào hỏi phù hợp với văn hóa từng nước</li>
+                        <li><i class="fas fa-check-circle"></i> Giao tiếp cơ bản, nâng cao thành thạo</li>
+                        <li><i class="fas fa-check-circle"></i> Trang bị đầy đủ kiến thức tham gia kỳ thi năng lực: Tiếng Trung HSK, Hàn TOPIK, Nhật JLPT</li>
+                    </ul>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="process-card reveal reveal-delay-1">
+                    <div class="process-card-header">
+                        <div class="step-number">2</div>
+                        <div class="step-title-wrap">
+                            <h3>Phương Pháp Tối Ưu</h3>
+                            <span class="step-subtitle">Thực hành là chính — Cá nhân hóa lộ trình</span>
+                        </div>
+                        <div class="step-icon"><img src="assets/images/process_2.png" alt="Phương Pháp Tối Ưu"></div>
+                    </div>
+                    <ul class="process-card-list">
+                        <li><i class="fas fa-check-circle"></i> Giới hạn số lượng học viên mỗi lớp</li>
+                        <li><i class="fas fa-check-circle"></i> Lý thuyết 1/3 thời gian, luyện tập thực hành 2/3 thời gian</li>
+                        <li><i class="fas fa-check-circle"></i> Phương pháp giảng dạy đa dạng phù hợp với từng nhóm lớp</li>
+                        <li><i class="fas fa-check-circle"></i> Liên tục khuyến khích tinh thần tự học, thúc đẩy động lực học tập cho học viên</li>
+                    </ul>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="process-card reveal reveal-delay-2">
+                    <div class="process-card-header">
+                        <div class="step-number">3</div>
+                        <div class="step-title-wrap">
+                            <h3>Giám Sát Đầu Ra Chất Lượng</h3>
+                            <span class="step-subtitle">Đo lường liên tục — Đảm bảo tiến bộ</span>
+                        </div>
+                        <div class="step-icon"><img src="assets/images/process_3.png" alt="Giám Sát Chất Lượng"></div>
+                    </div>
+                    <ul class="process-card-list">
+                        <li><i class="fas fa-check-circle"></i> Hàng ngày kiểm tra từ vựng, hội thoại giao tiếp</li>
+                        <li><i class="fas fa-check-circle"></i> Hàng tuần có bài kiểm tra 4 kỹ năng: Nghe, Nói, Đọc, Viết</li>
+                        <li><i class="fas fa-check-circle"></i> Hàng tháng kiểm tra chéo giữa các lớp</li>
+                    </ul>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="process-card reveal reveal-delay-3">
+                    <div class="process-card-header">
+                        <div class="step-number">4</div>
+                        <div class="step-title-wrap">
+                            <h3>Thời Gian & Tài Liệu Học Tập</h3>
+                            <span class="step-subtitle">Giáo trình chuẩn quốc tế — Lộ trình 2-6 tháng</span>
+                        </div>
+                        <div class="step-icon"><img src="assets/images/process_4.png" alt="Thời Gian Học Tập"></div>
+                    </div>
+                    <ul class="process-card-list">
+                        <li><i class="fas fa-check-circle"></i> Thời gian học tập: 2 tháng — 6 tháng</li>
+                        <li><i class="fas fa-check-circle"></i> Tiếng Trung: Chuẩn HSK, Msutong</li>
+                        <li><i class="fas fa-check-circle"></i> Tiếng Hàn: TOPIK</li>
+                        <li><i class="fas fa-check-circle"></i> Tiếng Nhật: Minna no Nihongo</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== DESTINATIONS ===== -->
+    <section id="destinations" class="destinations">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Thị trường</span>
+                <h2>Quốc Gia Điểm Đến</h2>
+                <p>Nắm bắt cơ hội phát triển sự nghiệp tại các cường quốc kinh tế hàng đầu.</p>
+            </div>
+            <div class="dest-grid">
+                <div class="dest-card reveal">
+                    <img src="assets/images/carousel-tokyo.png" alt="Nhật Bản">
+                    <div class="dest-card-overlay"></div>
+                    <div class="dest-card-content">
+                        <h3>Nhật Bản 🇯🇵</h3>
+                        <p>Môi trường kỷ luật, công nghệ tiên tiến.</p>
+                        <div class="dest-tags">
+                            <span class="dest-tag">Thực tập sinh</span>
+                            <span class="dest-tag">Tokutei Ginou</span>
+                            <span class="dest-tag">Du học</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="dest-card reveal reveal-delay-1">
+                    <img src="assets/images/carousel-seoul.png" alt="Hàn Quốc">
+                    <div class="dest-card-overlay"></div>
+                    <div class="dest-card-content">
+                        <h3>Hàn Quốc 🇰🇷</h3>
+                        <p>Văn hóa năng động, nhiều cơ hội ngành chế tạo, dịch vụ.</p>
+                        <div class="dest-tags">
+                            <span class="dest-tag">Visa E7</span>
+                            <span class="dest-tag">Visa E9</span>
+                            <span class="dest-tag">Du học nghề</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="dest-card reveal">
+                    <img src="assets/images/carousel-taiwan.png" alt="Đài Loan">
+                    <div class="dest-card-overlay"></div>
+                    <div class="dest-card-content">
+                        <h3>Đài Loan 🇹🇼</h3>
+                        <p>Chi phí thấp, thủ tục nhanh, đa dạng ngành nghề sản xuất và dịch vụ.</p>
+                        <div class="dest-tags">
+                            <span class="dest-tag">Lao động phổ thông</span>
+                            <span class="dest-tag">Kỹ sư</span>
+                            <span class="dest-tag">Điều dưỡng</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="dest-card reveal reveal-delay-1">
+                    <img src="assets/images/carousel-china.png" alt="Trung Quốc">
+                    <div class="dest-card-overlay"></div>
+                    <div class="dest-card-content">
+                        <h3>Trung Quốc 🇨🇳</h3>
+                        <p>Thị trường rộng lớn, nhu cầu cao ngành xây dựng, nông nghiệp và công nghệ.</p>
+                        <div class="dest-tags">
+                            <span class="dest-tag">Xây dựng</span>
+                            <span class="dest-tag">Nông nghiệp</span>
+                            <span class="dest-tag">Công nghệ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Cảm nhận</span>
+                <h2>Học Viên Nói Gì Về Chúng Tôi</h2>
+                <p>Hàng nghìn học viên đã tin tưởng và thay đổi cuộc đời cùng DHN Group.</p>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <blockquote>"Nhờ DHN Group mà em đã sang được Nhật Bản làm kỹ sư cơ khí. Các thầy cô rất tận tâm,
+                        dạy tiếng Nhật rất dễ hiểu. Giờ em đã ổn định cuộc sống và gửi tiền về cho gia đình."
+                    </blockquote>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">NT</div>
+                        <div class="testimonial-info">
+                            <strong>Nguyễn Văn Thành</strong>
+                            <span>Kỹ sư cơ khí tại Osaka, Nhật Bản</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal reveal-delay-1">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <blockquote>"Em rất cảm ơn DHN Group đã giúp em có cơ hội du học tại Hàn Quốc. Thủ tục nhanh gọn,
+                        chi phí rõ ràng, không phải lo lắng gì cả. Các anh chị ở Hàn cũng hỗ trợ em rất nhiều."
+                    </blockquote>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">TL</div>
+                        <div class="testimonial-info">
+                            <strong>Trần Thị Lan</strong>
+                            <span>Du học sinh tại Seoul, Hàn Quốc</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal reveal-delay-2">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <blockquote>"Gia đình tôi rất yên tâm khi gửi con đến DHN Group. Từ việc học ngôn ngữ đến khi con
+                        tôi bay sang Nhật, mọi thứ đều được hỗ trợ chu đáo. Chi phí hợp lý, không phát sinh."
+                    </blockquote>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">PH</div>
+                        <div class="testimonial-info">
+                            <strong>Phụ huynh Anh Hoàng</strong>
+                            <span>Phụ huynh học viên TTS Nhật Bản</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PARTNERS ===== -->
+    <section class="partners">
+        <div class="container">
+            <p class="partners-label reveal">Đối tác trường học & doanh nghiệp tin cậy</p>
+            <div class="partners-logos reveal">
+                <span class="partner-logo">🏫 Đại Học Kyonggi</span>
+                <span class="partner-logo">🏫 Đại Học Konkuk</span>
+                <span class="partner-logo">🏫 Đại Học AnSan</span>
+                <span class="partner-logo">🏫 ĐH Quốc gia Incheon</span>
+                <span class="partner-logo">🏫 Đại Học ChungAng</span>
+                <span class="partner-logo">🏫 Đại Học InJe</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section id="contact" class="cta-section">
+        <div class="container">
+            <div class="cta-box reveal">
+                <h2>Sẵn Sàng Bắt Đầu Hành Trình?</h2>
+                <p>Liên hệ ngay với đội ngũ tư vấn của chúng tôi để được hỗ trợ miễn phí. Tư vấn 1-1, không phát sinh
+                    chi phí.</p>
+                <div class="hero-btns" style="justify-content: center;">
+                    <a href="tel:0941011689" class="btn btn-accent">
+                        <i class="fas fa-phone"></i> Hotline 1: 0941.011.689
+                    </a>
+                    <a href="tel:0977900927" class="btn btn-outline">
+                        <i class="fas fa-phone"></i> Hotline 2: 0977.900.927
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <span class="logo-icon">D</span>
+                    <span>DHN GROUP</span>
+                </a>
+                <p class="footer-brand-desc">Công Ty TNHH Nhân Lực Quốc Tế DHN Group — Trung tâm Ngoại ngữ MTS Hoàng
+                    Long. Uy tín hàng đầu trong đào tạo ngoại ngữ và xuất khẩu lao động.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Dịch vụ</h4>
+                <ul>
+                    <li><a href="#services">Đào tạo tiếng Nhật</a></li>
+                    <li><a href="#services">Đào tạo tiếng Hàn</a></li>
+                    <li><a href="#services">Xuất khẩu lao động</a></li>
+                    <li><a href="#services">Du học Nhật, Hàn</a></li>
+                    <li><a href="#services">Tư vấn hồ sơ Visa</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Liên hệ</h4>
+                <ul>
+                    <li><i class="fas fa-phone"></i> 0941.011.689 - 0977.900.927 - 0981.700.885</li>
+                    <li><i class="fas fa-envelope"></i> nhanlucquoctedhn@gmail.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Phường Tân An, Thành phố Bắc Giang</li>
+                    <li><i class="fas fa-globe"></i> nhanlucquoctedhn.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Công Ty TNHH Nhân Lực Quốc Tế DHN Group. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
 </body>
 
 </html>
